@@ -1,6 +1,6 @@
 'use strict';
 module.exports = (sequelize, DataTypes) => {
-    const Skill = sequelize.define('Skill', {
+    const Skill = sequelize.define('skill', {
         id: {
             type: DataTypes.INTEGER,
             primaryKey: true
@@ -16,15 +16,16 @@ module.exports = (sequelize, DataTypes) => {
         },
         type: {
             type: DataTypes.STRING
+        },
+        kind: {
+            type: DataTypes.STRING
         }
     }, {
             timestamps: false,
-            freezeTableName: true,
-
         });
 
     Skill.associate = function (models) {
-        models.Skill.belongsTo(models.Class, { foreignKey: 'class_id' });
+        models.skill.belongsTo(models.class, { foreignKey: 'class_id' });
     }
     const skill = Skill.build();
 
